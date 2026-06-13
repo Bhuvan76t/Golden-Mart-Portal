@@ -101,7 +101,7 @@ export default function Home() {
                     <CardTitle className="line-clamp-2 text-base leading-snug">{product.name}</CardTitle>
                   </CardHeader>
                   <CardFooter className="p-4 pt-4 mt-auto">
-                    <p className="font-bold text-lg">${product.price.toFixed(2)}</p>
+                    <p className="font-bold text-lg">₹{product.price.toLocaleString("en-IN")}</p>
                   </CardFooter>
                 </Card>
               </Link>

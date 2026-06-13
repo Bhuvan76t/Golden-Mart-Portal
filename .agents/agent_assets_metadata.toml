@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "xLxUZbS2QZ0lERcoqHuWk"
+uri = "file://golden-mart.zip"
+type = "unspecified"
+title = "Golden Mart — Full Project"
