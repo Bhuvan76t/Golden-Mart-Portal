@@ -89,12 +89,6 @@ export default function Login() {
               </Button>
             </form>
           </Form>
-          <div className="mt-4 text-center text-sm text-muted-foreground space-y-1">
-            <p>Demo accounts:</p>
-            <p>admin@goldenmart.com / admin123</p>
-            <p>seller@goldenmart.com / seller123</p>
-            <p>user@goldenmart.com / user1234</p>
-          </div>
         </CardContent>
         <CardFooter className="justify-center">
           <p className="text-sm text-muted-foreground">
