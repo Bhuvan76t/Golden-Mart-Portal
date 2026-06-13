@@ -42,10 +42,7 @@ export default function Login() {
     loginMutation.mutate({ data }, {
       onSuccess: (res) => {
         login(res.token);
-        const role = res.user.role;
-        if (role === "ADMIN") setLocation("/admin");
-        else if (role === "SELLER") setLocation("/seller");
-        else setLocation("/");
+        // Navigation is handled by the useEffect above once the user loads
       },
       onError: (err: any) => {
         toast({ title: "Login failed", description: err?.data?.error || "Invalid credentials", variant: "destructive" });

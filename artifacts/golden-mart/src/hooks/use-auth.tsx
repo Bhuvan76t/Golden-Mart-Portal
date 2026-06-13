@@ -14,8 +14,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [, setLocation] = useLocation();
   const [token, setToken] = useState<string | null>(localStorage.getItem("token"));
-  
-  const { data: user, isLoading: isUserLoading, refetch } = useGetMe({
+
+  const { data: user, isError: isUserError } = useGetMe({
     query: {
       queryKey: getGetMeQueryKey(),
       enabled: !!token,
@@ -23,12 +23,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   });
 
-  const isLoading = !!token && isUserLoading;
+  // isLoading is true whenever we have a token but haven't resolved the user yet.
+  // This covers the race window between setToken() and React Query starting the fetch.
+  const isLoading = !!token && !user && !isUserError;
 
   const login = (newToken: string) => {
     localStorage.setItem("token", newToken);
     setToken(newToken);
-    refetch();
   };
 
   const logout = () => {
@@ -37,11 +38,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setLocation("/login");
   };
 
-  // If token exists but useGetMe fails (e.g. invalid/expired), we might want to clear it.
-  // We'll trust the error handler in useGetMe or handle it implicitly by user being null.
-
   return (
-    <AuthContext.Provider value={{ user: user || null, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ user: user ?? null, isLoading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
