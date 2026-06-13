@@ -49,7 +49,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Quick Links */}
-      <div className="grid md:grid-cols-2 gap-4 mb-8">
+      <div className="grid md:grid-cols-3 gap-4 mb-8">
         <Card className="hover:shadow-md transition-shadow">
           <CardContent className="p-6">
             <Link href="/admin/orders" className="flex items-center justify-between">
@@ -72,6 +72,20 @@ export default function AdminDashboard() {
                 <div>
                   <p className="font-semibold">Manage Users</p>
                   <p className="text-sm text-muted-foreground">View all registered users</p>
+                </div>
+              </div>
+              <ChevronRight className="h-5 w-5 text-muted-foreground" />
+            </Link>
+          </CardContent>
+        </Card>
+        <Card className="hover:shadow-md transition-shadow">
+          <CardContent className="p-6">
+            <Link href="/admin/products" className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Package className="h-6 w-6 text-primary" />
+                <div>
+                  <p className="font-semibold">Manage Products</p>
+                  <p className="text-sm text-muted-foreground">Edit or delete any product</p>
                 </div>
               </div>
               <ChevronRight className="h-5 w-5 text-muted-foreground" />

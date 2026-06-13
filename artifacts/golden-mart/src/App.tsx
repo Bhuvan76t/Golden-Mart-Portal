@@ -26,6 +26,8 @@ import SellerProductForm from "@/pages/seller/product-form";
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminOrders from "@/pages/admin/orders";
 import AdminUsers from "@/pages/admin/users";
+import AdminProducts from "@/pages/admin/products";
+import AdminProductForm from "@/pages/admin/product-form";
 
 const queryClient = new QueryClient();
 
@@ -82,6 +84,8 @@ function Router() {
         <Route path="/admin" component={() => <ProtectedRoute component={AdminDashboard} role="ADMIN" />} />
         <Route path="/admin/orders" component={() => <ProtectedRoute component={AdminOrders} role="ADMIN" />} />
         <Route path="/admin/users" component={() => <ProtectedRoute component={AdminUsers} role="ADMIN" />} />
+        <Route path="/admin/products" component={() => <ProtectedRoute component={AdminProducts} role="ADMIN" />} />
+        <Route path="/admin/products/:id/edit" component={() => <ProtectedRoute component={AdminProductForm} role="ADMIN" />} />
 
         <Route component={NotFound} />
       </Switch>
