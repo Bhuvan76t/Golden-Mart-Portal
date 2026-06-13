@@ -1,5 +1,6 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { useGetMe, getGetMeQueryKey, User } from "@workspace/api-client-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 
 interface AuthContextType {
@@ -13,7 +14,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
   const [token, setToken] = useState<string | null>(localStorage.getItem("token"));
+  // Track whether a login is in progress so ProtectedRoute waits before redirecting
+  const [isAuthenticating, setIsAuthenticating] = useState(false);
 
   const { data: user, isError: isUserError } = useGetMe({
     query: {
@@ -23,18 +27,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   });
 
-  // isLoading is true whenever we have a token but haven't resolved the user yet.
-  // This covers the race window between setToken() and React Query starting the fetch.
-  const isLoading = !!token && !user && !isUserError;
+  // Once user resolves (success or failure), stop the authenticating flag
+  useEffect(() => {
+    if (user || isUserError) {
+      setIsAuthenticating(false);
+    }
+  }, [user, isUserError]);
+
+  // isLoading covers: initial page load with token, or mid-login waiting for /me
+  const isLoading = isAuthenticating || (!!token && !user && !isUserError);
 
   const login = (newToken: string) => {
     localStorage.setItem("token", newToken);
+    setIsAuthenticating(true);
+    // Reset stale cache (e.g. from an expired token on page load) so React Query
+    // always fires a fresh /me fetch with the new token
+    queryClient.resetQueries({ queryKey: getGetMeQueryKey() });
     setToken(newToken);
   };
 
   const logout = () => {
     localStorage.removeItem("token");
+    queryClient.removeQueries({ queryKey: getGetMeQueryKey() });
     setToken(null);
+    setIsAuthenticating(false);
     setLocation("/login");
   };
 
