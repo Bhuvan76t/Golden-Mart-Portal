@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/hooks/use-auth";
 import { Layout } from "@/components/layout";
 import NotFound from "@/pages/not-found";
+import { useEffect } from "react";
 
 import Home from "@/pages/home";
 import Login from "@/pages/login";
@@ -33,19 +34,22 @@ function ProtectedRoute({ component: Component, role, ...rest }: any) {
   const { user, isLoading } = useAuth();
   const [, setLocation] = useLocation();
 
+  useEffect(() => {
+    if (isLoading) return;
+    if (!user) {
+      setLocation("/login");
+      return;
+    }
+    if (role && user.role !== role) {
+      if (user.role === "ADMIN") setLocation("/admin");
+      else if (user.role === "SELLER") setLocation("/seller");
+      else setLocation("/");
+    }
+  }, [user, isLoading, role]);
+
   if (isLoading) return <div className="flex h-[50vh] items-center justify-center">Loading...</div>;
-
-  if (!user) {
-    setLocation("/login");
-    return null;
-  }
-
-  if (role && user.role !== role) {
-    if (user.role === "ADMIN") setLocation("/admin");
-    else if (user.role === "SELLER") setLocation("/seller");
-    else setLocation("/");
-    return null;
-  }
+  if (!user) return null;
+  if (role && user.role !== role) return null;
 
   return <Component {...rest} />;
 }

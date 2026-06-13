@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -29,12 +30,13 @@ export default function Login() {
     defaultValues: { email: "", password: "" },
   });
 
-  if (user) {
-    if (user.role === "ADMIN") setLocation("/admin");
-    else if (user.role === "SELLER") setLocation("/seller");
-    else setLocation("/");
-    return null;
-  }
+  useEffect(() => {
+    if (user) {
+      if (user.role === "ADMIN") setLocation("/admin");
+      else if (user.role === "SELLER") setLocation("/seller");
+      else setLocation("/");
+    }
+  }, [user]);
 
   const onSubmit = (data: FormData) => {
     loginMutation.mutate({ data }, {
