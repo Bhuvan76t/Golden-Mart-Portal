@@ -6,3 +6,9 @@ id = "xLxUZbS2QZ0lERcoqHuWk"
 uri = "file://golden-mart.zip"
 type = "unspecified"
 title = "Golden Mart — Full Project"
+
+[[outputs]]
+id = "gfoUgqBbE9pWPyEC7aJmN"
+uri = "file://golden-mart-final.zip"
+type = "unspecified"
+title = "Golden Mart — Final Complete Project"
