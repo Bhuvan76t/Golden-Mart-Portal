@@ -130,7 +130,7 @@ export default function ProductDetail() {
             )}
           </div>
 
-          {user?.role === "USER" && product.stock > 0 && (
+          {product.stock > 0 && (
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
                 <span className="text-sm font-medium">Quantity:</span>

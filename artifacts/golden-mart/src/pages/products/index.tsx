@@ -127,16 +127,14 @@ export default function Products() {
                     <p className="font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</p>
                     {product.stock === 0 && <Badge variant="destructive" className="text-xs">Out of stock</Badge>}
                   </div>
-                  {user?.role === "USER" && (
-                    <div className="flex gap-2 mt-2">
-                      <Button data-testid={`button-cart-${product.id}`} size="sm" className="flex-1 text-xs h-8" onClick={() => handleAddToCart(product.id)} disabled={product.stock === 0}>
-                        <ShoppingCart className="h-3 w-3 mr-1" /> Cart
-                      </Button>
-                      <Button data-testid={`button-wishlist-${product.id}`} size="sm" variant="outline" className="h-8 w-8 p-0" onClick={() => handleAddToWishlist(product.id)}>
-                        <Heart className="h-3 w-3" />
-                      </Button>
-                    </div>
-                  )}
+                  <div className="flex gap-2 mt-2">
+                    <Button data-testid={`button-cart-${product.id}`} size="sm" className="flex-1 text-xs h-8" onClick={() => handleAddToCart(product.id)} disabled={product.stock === 0}>
+                      <ShoppingCart className="h-3 w-3 mr-1" /> Cart
+                    </Button>
+                    <Button data-testid={`button-wishlist-${product.id}`} size="sm" variant="outline" className="h-8 w-8 p-0" onClick={() => handleAddToWishlist(product.id)}>
+                      <Heart className="h-3 w-3" />
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             ))}
