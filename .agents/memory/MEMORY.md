@@ -1,0 +1,4 @@
+- [Golden Mart stack](golden-mart-stack.md) — Spring Boot + MySQL backend at /api, React+Vite frontend at /; JWT auth via SESSION_SECRET env var
+- [Hibernate JPQL enum fix](hibernate-jpql-enum.md) — Hibernate 6.x can't resolve fully-qualified inner enum in JPQL; use named @Param instead
+- [Orval queryKey required](orval-querykey.md) — Orval-generated hooks with React Query v5 require queryKey in UseQueryOptions; use exported getXxxQueryKey() helpers
+- [Spring lazy loading fix](spring-lazy-loading.md) — Add @Transactional(readOnly=true) at service class level to prevent LazyInitializationException when mapping DTOs

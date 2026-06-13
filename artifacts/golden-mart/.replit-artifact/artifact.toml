@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Golden Mart"
+version = "1.0.0"
+id = "artifacts/golden-mart"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22747
+
+[services.development]
+run = "pnpm --filter @workspace/golden-mart run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/golden-mart", "run", "build" ]
+publicDir = "artifacts/golden-mart/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22747"
+BASE_PATH = "/"
